@@ -28,3 +28,15 @@ def test_menu_principal_aparece(cliente):
     assert b"Pedidos" in resposta.data
     assert b"Despesas" in resposta.data
     assert b"Pagamentos" in resposta.data
+def test_todas_as_telas_carregam(cliente):
+    paginas = [
+        "/clientes",
+        "/produtos",
+        "/pedidos",
+        "/pagamentos",
+        "/despesas"
+    ]
+
+    for pagina in paginas:
+        resposta = cliente.get(pagina)
+        assert resposta.status_code == 200

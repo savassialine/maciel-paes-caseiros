@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamentos - Maciel Pães Caseiros</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #4b3025;
+            padding: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 { color: #8b572a; }
+        .pedido {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #ead8c5;
+            border-radius: 10px;
+        }
+        button {
+            background: #8b572a;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        a { color: #8b572a; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Controle de Pagamentos</h1>
+        <p>Consulte e atualize a situação dos pedidos.</p>
+
+        {% for pedido in pedidos %}
+            <div class="pedido">
+                <strong>Pedido #{{ pedido.id }}</strong>
+                <p>Cliente: {{ pedido.cliente }}</p>
+                <p>Produto: {{ pedido.produto }}</p>
+                <p>Total: R$ {{ "%.2f"|format(pedido.valor_total) }}</p>
+                <p>Status: <strong>{{ pedido.status }}</strong></p>
+
+                {% if pedido.status == "Pendente" %}
+                    <form method="POST">
+                        <input type="hidden" name="pedido_id" value="{{ pedido.id }}">
+                        <button type="submit">Marcar como Pago</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>Nenhum pedido cadastrado.</p>
+        {% endfor %}
+
+        <a href="/">Voltar ao menu inicial</a>
+    </main>
+</body>
+</html>

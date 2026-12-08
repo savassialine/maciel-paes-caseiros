@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despesas - Maciel Pães Caseiros</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #4b3025;
+            padding: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        h1, h2 { color: #8b572a; }
+        form, .despesa {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #ead8c5;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #8b572a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        a { color: #8b572a; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Cadastro de Despesas</h1>
+        <p>Registre os gastos do negócio.</p>
+
+        <form method="POST">
+            <label>Descrição da despesa</label>
+            <input type="text" name="descricao" placeholder="Ex.: Farinha de trigo" required>
+
+            <label>Valor (R$)</label>
+            <input type="number" name="valor" step="0.01" min="0.01" required>
+
+            <label>Data</label>
+            <input type="date" name="data" required>
+
+            <button type="submit">Salvar Despesa</button>
+        </form>
+
+        <h2>Despesas cadastradas</h2>
+
+        {% for despesa in despesas %}
+            <div class="despesa">
+                <strong>{{ despesa.descricao }}</strong>
+                <p>Valor: R$ {{ "%.2f"|format(despesa.valor) }}</p>
+                <p>Data: {{ despesa.data }}</p>
+            </div>
+        {% else %}
+            <p>Nenhuma despesa cadastrada.</p>
+        {% endfor %}
+
+        <a href="/">Voltar ao menu inicial</a>
+    </main>
+</body>
+</html>

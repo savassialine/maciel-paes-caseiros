@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Clientes - Maciel</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #4b3025;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        h1 {
+            color: #8b572a;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #c9ad94;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #8b572a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #69401f;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #8b572a;
+        }
+
+        .cliente {
+            background: #f4e4d3;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        input:focus, button:focus, a:focus {
+            outline: 3px solid #d49a45;
+            outline-offset: 3px;
+        }
+         /* Modo de alto contraste */
+body.contraste {
+    background: #000000;
+    color: #ffffff;
+}
+
+body.contraste .container {
+    background: #111111;
+    border: 2px solid #ffff00;
+}
+
+body.contraste h1,
+body.contraste h2,
+body.contraste p,
+body.contraste label,
+body.contraste strong {
+    color: #ffffff;
+}
+
+body.contraste input {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+body.contraste .cliente {
+    background: #333333;
+    color: #ffffff;
+    border: 1px solid #ffff00;
+}
+
+body.contraste .voltar {
+    color: #ffff00;
+}
+
+body.contraste button {
+    background: #ffff00;
+    color: #000000;
+    font-weight: bold;
+}
+
+body.contraste button:focus,
+body.contraste input:focus,
+body.contraste a:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+ </style>
+</head>
+
+   
+<body>
+    <main class="container">
+        <h1>Cadastro de Clientes</h1>
+
+        <p>Cadastre os clientes da Maciel - Pães Caseiros.</p>
+        <button
+    type="button"
+    id="contraste"
+    aria-pressed="false"
+    onclick="alternarContraste()"
+>
+    Ativar alto contraste
+</button>
+
+        <form method="POST">
+            <label for="nome">Nome do cliente</label>
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Digite o nome"
+                required
+            >
+
+            <label for="telefone">Telefone</label>
+            <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                placeholder="(00) 00000-0000"
+                required
+            >
+
+            <button type="submit">Salvar Cliente</button>
+        </form>
+
+        <h2>Clientes cadastrados</h2>
+
+        {% for cliente in clientes %}
+            <div class="cliente">
+                <strong>{{ cliente.nome }}</strong><br>
+                Telefone: {{ cliente.telefone }}
+            </div>
+        {% else %}
+            <p>Nenhum cliente cadastrado.</p>
+        {% endfor %}
+
+        <a class="voltar" href="/">Voltar ao menu inicial</a>
+    </main>
+    <script>
+    function alternarContraste() {
+        const ativado = document.body.classList.toggle("contraste");
+        const botao = document.getElementById("contraste");
+
+        botao.textContent = ativado
+            ? "Desativar alto contraste"
+            : "Ativar alto contraste";
+
+        botao.setAttribute("aria-pressed", ativado);
+    }
+</script>
+</body>
+</html>

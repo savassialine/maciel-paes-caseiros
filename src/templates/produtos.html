@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos - Maciel</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #4b3025;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        h1 { color: #8b572a; text-align: center; }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #c9ad94;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #8b572a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .produto {
+            background: #f4e4d3;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #8b572a;
+        }
+
+        input:focus, button:focus, a:focus {
+            outline: 3px solid #d49a45;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Cadastro de Produtos</h1>
+        <p>Cadastre os pães da Maciel - Pães Caseiros.</p>
+
+        <form method="POST">
+            <label for="nome">Nome do produto</label>
+            <input type="text" id="nome" name="nome"
+                   placeholder="Ex.: Pão Tradicional" required>
+
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" name="preco"
+                   min="0.01" step="0.01" placeholder="17.00" required>
+
+            <button type="submit">Salvar Produto</button>
+        </form>
+
+        <h2>Produtos cadastrados</h2>
+
+        {% for produto in produtos %}
+            <div class="produto">
+                <strong>{{ produto.nome }}</strong><br>
+                Preço: R$ {{ "%.2f"|format(produto.preco) }}
+            </div>
+        {% else %}
+            <p>Nenhum produto cadastrado.</p>
+        {% endfor %}
+
+        <a class="voltar" href="/">Voltar ao menu inicial</a>
+    </main>
+</body>
+</html>
